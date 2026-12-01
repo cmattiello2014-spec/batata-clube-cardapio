@@ -1,0 +1,7 @@
+const CACHE='batata-club-shell-v1';
+self.addEventListener('install',event=>{self.skipWaiting();});
+self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+self.addEventListener('push',event=>{event.waitUntil((async()=>{let shown=false;try{await self.registration.showNotification('Batata Club • Novo pedido!',{body:'Há um novo pedido aguardando atendimento. Clique para abrir a central.',icon:'/icon-192.png',badge:'/icon-192.png',tag:'batata-novo-pedido',renotify:true,requireInteraction:true,silent:false,data:{url:'/admin'}});shown=true}catch{}for(const client of await self.clients.matchAll({type:'window',includeUncontrolled:true})){if(new URL(client.url).pathname==='/admin')client.postMessage({type:'batata-new-order',shown})}})())});
+self.addEventListener('notificationclick',event=>{event.waitUntil((async()=>{const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});const panel=windows.find(c=>new URL(c.url).pathname==='/admin');if(panel){await panel.focus();panel.postMessage({type:'batata-open-orders'});return}await self.clients.openWindow('/admin')})())});
+// Não armazenar endereço, pagamentos ou mensagens de pedidos em cache.
+self.addEventListener('fetch',event=>{if(event.request.mode==='navigate')event.respondWith(fetch(event.request).catch(()=>new Response('<meta charset="utf-8"><h1>Sem conexão</h1><p>Conecte-se à internet e abra novamente o cardápio.</p>',{headers:{'Content-Type':'text/html; charset=utf-8'}})));});

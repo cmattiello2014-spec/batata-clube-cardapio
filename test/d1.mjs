@@ -1,0 +1,3 @@
+import {DatabaseSync} from 'node:sqlite';
+import fs from 'node:fs';
+export function database(){const sqlite=new DatabaseSync(':memory:');for(const file of ['0000_orders.sql','0001_restaurant_access.sql','0002_push_subscriptions.sql'])sqlite.exec(fs.readFileSync(new URL('../drizzle/'+file,import.meta.url),'utf8'));return {sqlite,prepare(sql){let values=[];return {bind(...args){values=args;return this},async first(){return sqlite.prepare(sql).get(...values)||null},async all(){return {results:sqlite.prepare(sql).all(...values)}},async run(){const r=sqlite.prepare(sql).run(...values);return {meta:{changes:Number(r.changes)}}}}}}}

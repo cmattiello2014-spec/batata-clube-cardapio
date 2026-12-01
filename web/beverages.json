@@ -1,0 +1,325 @@
+{
+  "Sucos Naturais": [
+    [
+      "Suco de abacaxi com hortelã e leite",
+      1000,
+      "juice"
+    ],
+    [
+      "Suco de maracujá com leite",
+      1000,
+      "juice"
+    ],
+    [
+      "Suco de morango com leite",
+      1000,
+      "juice"
+    ],
+    [
+      "Suco de frutas vermelhas com leite",
+      800,
+      "juice"
+    ],
+    [
+      "Suco de abacaxi com hortelã e água",
+      800,
+      "juice-pineapple-mint"
+    ],
+    [
+      "Suco de maracujá com água",
+      800,
+      "juice-passionfruit"
+    ],
+    [
+      "Suco de morango com água",
+      800,
+      "juice-strawberry"
+    ],
+    [
+      "Suco de frutas vermelhas com água",
+      800,
+      "juice-red-berries"
+    ],
+    [
+      "Suco natural de laranja · copo",
+      900,
+      "juice-orange"
+    ],
+    [
+      "Suco natural de laranja · jarra",
+      1400,
+      "juice"
+    ]
+  ],
+  "Refrigerantes e Energéticos": [
+    [
+      "Coca-Cola KS - 290 ml",
+      650,
+      "coke-ks"
+    ],
+    [
+      "Coca-Cola Zero KS - 290 ml",
+      650,
+      "coke-zero-ks"
+    ],
+    [
+      "Coca-Cola lata 350 ml",
+      650,
+      "coke"
+    ],
+    [
+      "Coca-Cola Zero lata 350 ml",
+      650,
+      "coke-zero"
+    ],
+    [
+      "Coca-Cola PET 600 ml",
+      950,
+      "coke-pet"
+    ],
+    [
+      "Coca-Cola Zero PET 600 ml",
+      950,
+      "coke-zero-pet600"
+    ],
+    [
+      "Coca-Cola 1 L",
+      900,
+      "coke-pet"
+    ],
+    [
+      "Coca-Cola mini PET 200 ml",
+      400,
+      "coke-pet"
+    ],
+    [
+      "Fanta Laranja lata 350 ml",
+      650,
+      "fanta"
+    ],
+    [
+      "Guaraná lata 350 ml",
+      650,
+      "guarana"
+    ],
+    [
+      "Guaraná Zero lata 350 ml",
+      650,
+      "guarana-zero"
+    ],
+    [
+      "Guaraná PET 1 L",
+      1000,
+      "guarana-pet1l"
+    ],
+    [
+      "Tubaína 600 ml",
+      1100,
+      "tubaina600"
+    ],
+    [
+      "FYS Laranja-Pera 350 ml",
+      500,
+      "fys-laranja",
+      "Refrigerante de laranja e pera com 50% menos açúcar."
+    ],
+    [
+      "FYS Guaraná da Amazônia 350 ml",
+      500,
+      "fys-guarana",
+      "Refrigerante de guaraná da Amazônia com 50% menos açúcar."
+    ],
+    [
+      "FYS Limão Siciliano 350 ml",
+      500,
+      "fys-limao",
+      "Refrigerante de limão siciliano com 50% menos açúcar."
+    ],
+    [
+      "Schweppes lata 350 ml",
+      750,
+      "schweppes"
+    ],
+    [
+      "Sprite lata 350 ml",
+      650,
+      "sprite"
+    ],
+    [
+      "Sprite Zero lata 350 ml",
+      650,
+      "sprite-zero"
+    ],
+    [
+      "Tônica lata 350 ml",
+      700,
+      "tonica"
+    ],
+    [
+      "Monster Energy 473 ml · todos os sabores",
+      1600,
+      "monster",
+      "Sabores: Strawberry Dreams, Mango Loco, Tradicional, Energy Ultra, Absolutely Ultra Zero e Pipeline Punch. Informe o sabor desejado nas observações."
+    ]
+  ],
+  "Águas": [
+    [
+      "Água sem gás Cristal 500 ml",
+      400,
+      "crystal-sem-gas"
+    ],
+    [
+      "Água com gás Cristal 500 ml",
+      450,
+      "crystal-com-gas"
+    ],
+    [
+      "Cristal Frutas Vermelhas 510 ml",
+      550,
+      "crystal-frutas"
+    ],
+    [
+      "Sprite Fresh PET 510 ml",
+      750,
+      "sprite-fresh510"
+    ]
+  ],
+  "Chopp Providência": [
+    [
+      "Chopp Providência 550 ml",
+      1000,
+      "chopp"
+    ],
+    [
+      "Chopp Providência 330 ml",
+      700,
+      "chopp"
+    ]
+  ],
+  "Cervejas": [
+    [
+      "Amstel Lager",
+      750,
+      "amstel",
+      "Volume não informado no cardápio impresso."
+    ],
+    [
+      "Antarctica Pilsen lata 269 ml",
+      600,
+      "antarctica"
+    ],
+    [
+      "Brahma Chopp lata 269 ml",
+      600,
+      "brahma"
+    ],
+    [
+      "Brahma Chopp 600 ml",
+      1400,
+      "brahma600"
+    ],
+    [
+      "Corona Extra long neck 330 ml",
+      1400,
+      "corona"
+    ],
+    [
+      "Original 600 ml",
+      1500,
+      "original"
+    ],
+    [
+      "Skol lata 269 ml",
+      600,
+      "skol"
+    ],
+    [
+      "Skol 600 ml",
+      1300,
+      "skol600"
+    ],
+    [
+      "Skol Premium long neck 330 ml",
+      1100,
+      "skol-longneck",
+      "Imagem ilustrativa da garrafa long neck Skol."
+    ],
+    [
+      "Stella Artois long neck 330 ml",
+      1200,
+      "stella"
+    ],
+    [
+      "Amstel long neck",
+      1200,
+      "amstel"
+    ],
+    [
+      "Heineken 600 ml",
+      1600,
+      "heineken600"
+    ],
+    [
+      "Heineken long neck normal",
+      1200,
+      "heineken"
+    ],
+    [
+      "Heineken Ultimate long neck",
+      1200,
+      "heineken"
+    ],
+    [
+      "Heineken sem álcool long neck",
+      1000,
+      "heineken-zero"
+    ],
+    [
+      "Sol Premium Long Neck 330 ml",
+      1100,
+      "sol-longneck"
+    ],
+    [
+      "Sol Zero Álcool Long Neck 330 ml",
+      1000,
+      "sol-zero"
+    ]
+  ],
+  "Bebidas Espirituosas": [
+    [
+      "Aperol · dose",
+      1400,
+      "aperol"
+    ],
+    [
+      "Campari · dose",
+      1200,
+      "campari"
+    ],
+    [
+      "Gin Tanqueray · dose 50 ml",
+      2400,
+      "gin-tanqueray"
+    ],
+    [
+      "Old Parr 12 anos · dose 50 ml",
+      2500,
+      "old-parr"
+    ],
+    [
+      "Vodka Smirnoff Red · dose 50 ml",
+      800,
+      "smirnoff-red"
+    ],
+    [
+      "Whisky JW Black Label · dose 50 ml",
+      2300,
+      "jw-black"
+    ],
+    [
+      "Whisky JW Red Label · dose 50 ml",
+      1500,
+      "jw-red"
+    ]
+  ]
+}
