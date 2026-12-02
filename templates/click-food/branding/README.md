@@ -1,6 +1,7 @@
-# Identidade visual Click Food
+# Identidade visual oficial ClickFood
 
-- `mascote-original.png`: arte original do cursor branco e laranja, com a marca Click Food estampada. Não alterar a arte, cores ou proporções.
-- A versão isolada da logomarca aguarda o arquivo original aprovado.
+- `ClickFood-arte-transparente.webp`: assinatura oficial aprovada em 02/12/2026, com logo, mascote e texto Desenvolvido pela Click Forge. Fundo transparente, 2048 × 682 px. Padrão no topo dos novos cardápios.
+- `mascote-transparente.webp`: mascote isolado, sem fundo, extraído da assinatura oficial sem redesenhar. Usar como mascote padrão.
+- `mascote-original.png`: arquivo histórico complementar.
 
-Usar uma assinatura Click Food discreta no topo dos novos cardápios, preservando a marca do estabelecimento. Não aplicar automaticamente a lojas em produção. Integrar os arquivos ao build de cada novo cliente.
+Não alterar cores, proporções ou identidade. Aplicar discretamente e com contraste adequado. Integrar ao build de cada cliente independente. Não alterar lojas em produção automaticamente.
