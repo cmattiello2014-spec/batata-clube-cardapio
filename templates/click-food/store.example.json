@@ -1,0 +1,30 @@
+{
+  "name": "Nome do estabelecimento",
+  "whatsapp": "",
+  "instagram": "",
+  "colors": {
+    "background": "#151311",
+    "surface": "#29241f",
+    "accent": "#ffc62f",
+    "text": "#fffaf0"
+  },
+  "logo": "",
+  "pixKey": "",
+  "orderingEnabled": false,
+  "timezone": "America/Sao_Paulo",
+  "schedule": [],
+  "deliveries": [],
+  "payments": [
+    "pix",
+    "cash",
+    "debit",
+    "credit"
+  ],
+  "messages": {
+    "closedDay": "Hoje não temos atendimento.",
+    "closedHours": "Pedidos encerrados. Próximo atendimento: {PROXIMO}.",
+    "pending": "Cardápio em configuração."
+  },
+  "products": [],
+  "address": ""
+}
