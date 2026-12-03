@@ -23,3 +23,9 @@ Não publicar a branch de referência diretamente. Criar projeto e banco exclusi
 - Manter manifest, ícones, HTTPS e service worker próprios de cada domínio. Não substituir service worker de pedidos/notificações. Incluir aviso de internet necessária. No GitHub Pages usar links relativos ao subdiretório do cardápio.
 - Validar o gesto de instalação no Safari/iPhone e Chrome/Android; nunca prometer instalação nativa em navegador interno ou sem os requisitos PWA.
 - Referência original: `web/install-app.js`, `web/install-app.css` e layout de instalação do Batata Club.
+
+## Cadastro do cliente — padrão obrigatório (03/12/2026)
+- Janela Meu cadastro conforme Lu Silva Sushi, com nome, WhatsApp obrigatório (DDD + número), cidade, rua, número/S/N, bairro, complemento opcional e referência quando necessária.
+- Salvar localmente por estabelecimento, sem login, preencher os próximos pedidos automaticamente, permitir edição e exclusão. Não compartilhar cadastros entre negócios.
+- Validar WhatsApp no cadastro e na finalização (normalizar número brasileiro com DDD, 10 ou 11 dígitos, opcional prefixo 55). Bloquear envio sem contato válido. Incluir contato no pedido e mensagem ao restaurante; preservar dados de pedidos antigos sem telefone.
+- No painel protegido, mostrar botão Falar com cliente no WhatsApp em cada pedido com telefone válido (wa.me/55...), abrir em nova aba sem enviar automaticamente. Não exibir dados pessoais no cardápio público ou em endpoints não autenticados.
