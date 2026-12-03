@@ -16,3 +16,10 @@ Preservar como padrão: categorias navegáveis, fotos ampliáveis, carrinho com 
 
 ## Segurança
 Não publicar a branch de referência diretamente. Criar projeto e banco exclusivos. Revisar autenticação, preços, entregas, notificações e impressão em ambiente separado antes de liberar pedidos.
+
+## Padrão obrigatório de instalação PWA (03/12/2026)
+- Usar `install-app.js` para abrir a janela “Seu cardápio a um toque.” com abas iPhone/iPad e Android, seleção automática por dispositivo, fechar, copiar link e instalação nativa quando disponível.
+- Inserir o script ao final da página com `data-store`, `data-accent` e `data-trigger` (seletor do botão existente). Sem botão existente, o script cria um após o cabeçalho. Adaptar a cor de destaque e nome do estabelecimento, preservar o restante.
+- Manter manifest, ícones, HTTPS e service worker próprios de cada domínio. Não substituir service worker de pedidos/notificações. Incluir aviso de internet necessária. No GitHub Pages usar links relativos ao subdiretório do cardápio.
+- Validar o gesto de instalação no Safari/iPhone e Chrome/Android; nunca prometer instalação nativa em navegador interno ou sem os requisitos PWA.
+- Referência original: `web/install-app.js`, `web/install-app.css` e layout de instalação do Batata Club.
