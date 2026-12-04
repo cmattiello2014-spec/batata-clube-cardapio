@@ -36,3 +36,6 @@ Não publicar a branch de referência diretamente. Criar projeto e banco exclusi
 - Identificar mesa no painel, comanda e mensagem enviada; preservar o checkout de delivery e distinguir retirada de consumo no local quando oferecidos separadamente.
 
 - Exceção para mesa: somente nome e número da mesa obrigatórios, sem abrir cadastro nem exigir WhatsApp. Não armazenar a mesa no cadastro. O servidor deve aceitar pedidos locais sem telefone. Delivery continua exigindo cadastro e contato.
+
+## PIX — padrão oficial (04/12/2026)
+Ao selecionar PIX no delivery, abrir diretamente a chave oficial do estabelecimento. Após copiar (ou orientar cópia manual), mostrar Enviar pedido na própria janela; não voltar à tela de pagamento. Reutilizar o envio existente e impedir duplicatas. Se o destino for WhatsApp, abrir a conversa com a mensagem pronta para o cliente confirmar o envio. Se o destino for painel, registrar diretamente na API e mostrar confirmação somente após sucesso. Copiar a chave não confirma pagamento. Sem chave oficial cadastrada, não inventar; manter pagamento a combinar e solicitar configuração. Pedidos na mesa permanecem sem pagamento antecipado.
