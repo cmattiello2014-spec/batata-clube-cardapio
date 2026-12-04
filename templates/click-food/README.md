@@ -29,3 +29,8 @@ Não publicar a branch de referência diretamente. Criar projeto e banco exclusi
 - Salvar localmente por estabelecimento, sem login, preencher os próximos pedidos automaticamente, permitir edição e exclusão. Não compartilhar cadastros entre negócios.
 - Validar WhatsApp no cadastro e na finalização (normalizar número brasileiro com DDD, 10 ou 11 dígitos, opcional prefixo 55). Bloquear envio sem contato válido. Incluir contato no pedido e mensagem ao restaurante; preservar dados de pedidos antigos sem telefone.
 - No painel protegido, mostrar botão Falar com cliente no WhatsApp em cada pedido com telefone válido (wa.me/55...), abrir em nova aba sem enviar automaticamente. Não exibir dados pessoais no cardápio público ou em endpoints não autenticados.
+
+## Pedidos no local — padrão obrigatório (04/12/2026)
+- Quando houver consumo no estabelecimento, exigir número da mesa válido (inteiro positivo), além dos dados do cliente já exigidos. Não reutilizar automaticamente mesa de pedido anterior.
+- Ocultar endereço de entrega, taxa, seleção de pagamento e troco. Exibir botão Enviar pedido diretamente; registrar pagamento como pendente/a definir no local, sem considerar pago. Validar mesa e modalidade também no servidor quando houver API.
+- Identificar mesa no painel, comanda e mensagem enviada; preservar o checkout de delivery e distinguir retirada de consumo no local quando oferecidos separadamente.
