@@ -1,4 +1,6 @@
 import {availability,localParts,priceOrder} from './domain.mjs';
+import {monthlyReport,tableAccount} from './clickfood-reports.mjs';
+import {localOrder} from './clickfood-local.mjs';
 export const labels={new:'Novo',preparing:'Em preparo',delivery:'Saiu para entrega',completed:'Concluído',cancelled:'Cancelado'};
 const transitions={new:['preparing','cancelled'],preparing:['delivery','cancelled'],delivery:['completed','cancelled'],completed:[],cancelled:[]};
 const orderingState=(store,env)=>env.TEST_ORDERING_ENABLED==='true'?{open:true,message:'Pedidos liberados para testes.',next:'Disponível agora'}:availability(store);
@@ -50,6 +52,9 @@ export async function api(req,env,store,ctx){
    if(!email)return json({error:'Entre com o e-mail e a senha do restaurante.'},403);
    if(route==='/api/admin/me')return json({email,owner});
    if(!env.DB)return json({error:'Banco de pedidos indisponível. Tente novamente.'},503);
+   if(route==='/api/admin/monthly'&&req.method==='GET')return await monthlyReport(req,env);
+   if(route==='/api/admin/table'&&['GET','POST'].includes(req.method))return await tableAccount(req,env);
+   if(route==='/api/admin/local-order'&&req.method==='POST')return await localOrder(await body(req),env,store);
    if(route==='/api/admin/change-password'&&req.method==='POST'){
     if(!await authLimit(req,env))return json({error:'Muitas tentativas. Aguarde 15 minutos.'},429);
     const {newPassword}=await body(req);
@@ -96,9 +101,9 @@ export async function api(req,env,store,ctx){
     return json({ok:true,archived:result.meta.changes});
    }
    if(route==='/api/admin/status'&&req.method==='POST'){
-    const input=await body(req),row=await env.DB.prepare('SELECT status FROM orders WHERE id=?').bind(input.id).first();
+    const input=await body(req),row=await env.DB.prepare('SELECT status,snapshot FROM orders WHERE id=?').bind(input.id).first();
     if(!row)return json({error:'Pedido não encontrado.'},404);
-    if(!transitions[row.status]?.includes(input.status))return json({error:'O pedido já mudou de status. Atualize o painel.'},409);
+    if(!(row.status==='preparing'&&input.status==='completed'&&(JSON.parse(row.snapshot||'{}').mode==='table'||JSON.parse(row.snapshot||'{}').channel==='local'))&&!transitions[row.status]?.includes(input.status))return json({error:'O pedido já mudou de status. Atualize o painel.'},409);
     const result=await env.DB.prepare('UPDATE orders SET status=?,updated_at=? WHERE id=? AND status=?').bind(input.status,new Date().toISOString(),input.id,row.status).run();
     if(!result.meta.changes)return json({error:'Outro operador atualizou o pedido.'},409);
     return json({ok:true});
@@ -123,7 +128,7 @@ export async function api(req,env,store,ctx){
    const existing=await env.DB.prepare('SELECT * FROM orders WHERE request_key=?').bind(key).first();
    if(existing){if(existing.request_hash!==hash)return json({error:'Pedido alterado. Revise novamente.'},409);return json({id:existing.id,token:existing.tracking_token,status:existing.status,totalCents:JSON.parse(existing.snapshot).totalCents});}
    const priced=priceOrder(store,input);
-   if(priced.address.name.trim().split(/\s+/).length<2)throw Error('Informe nome e sobrenome.');
+   if(priced.mode!=='table'&&priced.address.name.trim().split(/\s+/).length<2)throw Error('Informe nome e sobrenome.');
    if(!orderingState(store,env).open)return json({error:orderingState(store,env).message},409);
    const ip=req.headers.get('cf-connecting-ip')||'unknown',bucket=(await digest(ip))+':'+Math.floor(Date.now()/3600000);
    const limited=await env.DB.prepare('INSERT INTO request_limits(bucket,count) VALUES(?,1) ON CONFLICT(bucket) DO UPDATE SET count=count+1 RETURNING count').bind(bucket).first();

@@ -26,7 +26,8 @@ export function priceOrder(store, input) {
     if(!Number.isSafeInteger(product.priceCents)||product.priceCents<0)fail('Há produtos com preço sob consulta.');
     return {id:product.id,name:product.name,quantity:item.quantity,unitCents:product.priceCents,lineCents:product.priceCents*item.quantity};
   });
-  const address=input.address||{};
+  if(input.mode==='table'){const name=typeof input.address?.name==='string'?input.address.name.trim():'';const table=typeof input.table==='string'?input.table.trim():'';if(!name||name.length>200)fail('Informe o nome do cliente.');if(!/^[1-9][0-9]{0,3}$/.test(table))fail('Informe o número da mesa.');if(typeof input.notes!=='string'||input.notes.length>1000)fail('Observações devem ter até 1000 caracteres.');const subtotalCents=items.reduce((n,p)=>n+p.lineCents,0);if(!Number.isSafeInteger(subtotalCents))fail('Total inválido.');return {mode:'table',channel:'local',table,items,subtotalCents,deliveryCents:0,totalCents:subtotalCents,address:{name,street:'Mesa',number:table,district:'No local',city:'',reference:'',location:'',noNumber:false},notes:input.notes,payment:{method:'pending',needsChange:false,changeCents:null}};}
+  const address=input.address||{};if(address.phone!==undefined&&!/^[1-9][0-9][0-9]{8,9}$/.test(String(address.phone)))fail('Informe WhatsApp válido com DDD.');
   for(const key of ['name','street','district','city'])if(typeof address[key]!=='string'||!address[key].trim()||address[key].length>200)fail('Preencha nome, rua, bairro e cidade.');
   if(address.noNumber ? !address.reference?.trim() : !address.number?.trim())fail('Informe número ou referência para endereço sem número.');
   for(const key of ['number','reference','location'])if(address[key]&&(typeof address[key]!=='string'||address[key].length>500))fail('Endereço inválido.');
